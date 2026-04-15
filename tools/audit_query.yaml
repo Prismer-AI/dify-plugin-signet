@@ -1,0 +1,37 @@
+identity:
+  name: audit_query
+  author: Prismer-AI
+  label:
+    en_US: Audit Query
+    zh_Hans: 审计查询
+description:
+  human:
+    en_US: Query the local Signet audit trail. Filter by time range or tool name.
+    zh_Hans: 查询本地 Signet 审计日志。按时间范围或工具名称过滤。
+  llm: Query the local Signet audit log. Returns recent signed actions with tool name, signer, and timestamp. Optional filters for time range (e.g. "24h", "7d") and tool name.
+parameters:
+  - name: since
+    type: string
+    required: false
+    label:
+      en_US: Since
+      zh_Hans: 起始时间
+    human_description:
+      en_US: Time range, e.g. "24h", "7d"
+      zh_Hans: 时间范围，如 "24h"、"7d"
+    llm_description: Time range filter. Examples - "1h", "24h", "7d". Default shows all records.
+    form: llm
+  - name: tool_filter
+    type: string
+    required: false
+    label:
+      en_US: Tool Filter
+      zh_Hans: 工具过滤
+    human_description:
+      en_US: Filter by tool name substring
+      zh_Hans: 按工具名称子串过滤
+    llm_description: Optional tool name filter. Only shows records matching this substring.
+    form: llm
+extra:
+  python:
+    source: tools/audit_query.py

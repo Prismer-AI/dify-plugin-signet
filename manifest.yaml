@@ -1,0 +1,34 @@
+version: 0.0.1
+type: plugin
+author: Prismer-AI
+name: signet
+label:
+  en_US: Signet
+  zh_Hans: Signet
+description:
+  en_US: Cryptographic action receipts for AI agents. Ed25519 signing, hash-chained audit trail, offline verification. No API key required, no SaaS dependency.
+  zh_Hans: AI Agent 密码学签名。Ed25519 签名、哈希链审计日志、离线验证。无需 API key，无 SaaS 依赖。
+icon: icon.svg
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+    storage:
+      enabled: true
+      size: 10485760
+plugins:
+  tools:
+    - provider/signet.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+created_at: 2026-04-15T00:00:00.000000+00:00
+privacy: PRIVACY.md
+verified: false

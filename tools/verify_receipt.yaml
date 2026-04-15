@@ -1,0 +1,26 @@
+identity:
+  name: verify_receipt
+  author: Prismer-AI
+  label:
+    en_US: Verify Receipt
+    zh_Hans: 验证凭证
+description:
+  human:
+    en_US: Verify a Signet receipt's Ed25519 signature. Works offline, no network needed.
+    zh_Hans: 验证 Signet 凭证的 Ed25519 签名。离线工作，无需网络。
+  llm: Verify a Signet receipt by its JSON. Checks the Ed25519 signature against the signer's public key. Returns valid/invalid.
+parameters:
+  - name: receipt_json
+    type: string
+    required: true
+    label:
+      en_US: Receipt JSON
+      zh_Hans: 凭证 JSON
+    human_description:
+      en_US: The full receipt JSON string to verify
+      zh_Hans: 要验证的完整凭证 JSON 字符串
+    llm_description: The full Signet receipt JSON string. Must contain sig, action, signer fields.
+    form: llm
+extra:
+  python:
+    source: tools/verify_receipt.py

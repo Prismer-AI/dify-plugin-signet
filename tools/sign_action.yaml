@@ -1,0 +1,37 @@
+identity:
+  name: sign_action
+  author: Prismer-AI
+  label:
+    en_US: Sign Action
+    zh_Hans: 签名操作
+description:
+  human:
+    en_US: Sign an agent action with Ed25519. Creates a tamper-evident receipt in the local audit trail. No API key or network required.
+    zh_Hans: 用 Ed25519 签名 Agent 操作。在本地审计日志中创建防篡改凭证。无需 API key 或网络。
+  llm: Sign an agent action with Ed25519 cryptography. Provide a tool name and optional parameters JSON. Returns a receipt with signature, ID, and timestamp. The receipt is appended to a hash-chained local audit log.
+parameters:
+  - name: tool_name
+    type: string
+    required: true
+    label:
+      en_US: Tool Name
+      zh_Hans: 工具名称
+    human_description:
+      en_US: Name of the tool being signed, e.g. "web_search", "file_write", "api_call"
+      zh_Hans: 被签名的工具名称
+    llm_description: The tool name being signed. Examples - "web_search", "file_write", "api_call", "database_query".
+    form: llm
+  - name: params_json
+    type: string
+    required: false
+    label:
+      en_US: Parameters (JSON)
+      zh_Hans: 参数 (JSON)
+    human_description:
+      en_US: Optional JSON string with tool parameters
+      zh_Hans: 可选的工具参数 JSON 字符串
+    llm_description: Optional JSON string with the tool call parameters. Example - {"query":"AI news","limit":10}
+    form: llm
+extra:
+  python:
+    source: tools/sign_action.py

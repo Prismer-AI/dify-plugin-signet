@@ -1,0 +1,1 @@
+"""Signet Dify Plugin entrypoint."""

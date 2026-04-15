@@ -1,0 +1,32 @@
+identity:
+  author: Prismer-AI
+  name: signet
+  label:
+    en_US: Signet
+    zh_Hans: Signet
+  description:
+    en_US: Cryptographic action receipts for AI agents. Sign tool calls with Ed25519, verify offline, maintain tamper-evident audit trail. No API key, runs entirely local.
+    zh_Hans: AI Agent 密码学签名。Ed25519 签名、离线验证、防篡改审计日志。无需 API key，完全本地运行。
+  icon: icon.svg
+  tags:
+    - utilities
+credentials_for_provider:
+  signet_key_name:
+    type: text-input
+    required: false
+    label:
+      en_US: Key Name
+      zh_Hans: 密钥名称
+    placeholder:
+      en_US: Agent identity name (default: dify-agent)
+      zh_Hans: Agent 身份名称 (默认: dify-agent)
+    help:
+      en_US: Name for the Ed25519 signing identity. Auto-created if it doesn't exist.
+      zh_Hans: Ed25519 签名身份名称。不存在则自动创建。
+tools:
+  - tools/sign_action.yaml
+  - tools/verify_receipt.yaml
+  - tools/audit_query.yaml
+extra:
+  python:
+    source: provider/signet.py
