@@ -4,7 +4,7 @@ import json
 from typing import Any
 
 import signet_auth
-from dify_plugin import Tool, ToolInvokeMessage
+from dify_plugin import Tool
 
 
 class VerifyReceiptTool(Tool):

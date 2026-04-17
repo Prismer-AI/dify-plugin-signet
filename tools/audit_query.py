@@ -3,7 +3,7 @@
 import json
 from typing import Any
 
-from dify_plugin import Tool, ToolInvokeMessage
+from dify_plugin import Tool
 
 from provider.signet import get_agent
 
